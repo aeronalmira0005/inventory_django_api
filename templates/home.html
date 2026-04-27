@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="col d-flex flex-column h-sm-100">
+    <main class="row overflow-auto">
+        <div class="col pt-4" style="min-height: 100vh; width: 50vw;">
+            <div class="container d-flex align-items-center justify-content-center" style="width: 100vw; min-height: 100%; text-align: center;">
+                <div class="container justify-content-center p-3" style="height: 50vh; min-height: 350px; width: 25vw; min-width: 250px;">
+                    <div class="container d-flex align-items-center justify-content-center" style="width: 100%; min-height: 100%; text-align: center;">
+                        <div class="d-flex justify-content-center p-3">    
+                            <h1 style="white-space: nowrap;">Welcome to <span></span><b>INVENTORY API</b>!</h1>
+                        </div>
+                    </div> 
+                </div>
+            </div>
+            
+        </div>
+    </main>
+</div>
+<div class="container mt-4">
+    <h3>API Interaction</h3>
+    <div class="mb-3">
+        <h5>Request Credentials</h5>
+        <input type="text" id="username" placeholder="Username" class="form-control mb-2">
+        <input type="password" id="password" placeholder="Password" class="form-control mb-2">
+        <button onclick="requestCredentials(document.getElementById('username').value, document.getElementById('password').value)" class="btn btn-primary">Get Tokens</button>
+    </div>
+    <div class="mb-3">
+        <h5>Get Products</h5>
+        <button onclick="getProducts()" class="btn btn-secondary">Fetch Products</button>
+    </div>
+    <div class="mb-3">
+        <h5>Refresh Token</h5>
+        <button onclick="refreshToken()" class="btn btn-info">Refresh Token</button>
+    </div>
+    <div class="mb-3">
+        <h5>Create Product</h5>
+        <input type="text" id="productName" placeholder="Product Name" class="form-control mb-2">
+        <input type="number" id="productPrice" placeholder="Price" class="form-control mb-2">
+        <button onclick="createProduct({ name: document.getElementById('productName').value, price: parseFloat(document.getElementById('productPrice').value) })" class="btn btn-success">Create Product</button>
+    </div>
+</div>
+<script>
+    $(document).ready(function(){
+    });
+</script>
+{% endblock content %}
